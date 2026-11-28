@@ -1,0 +1,70 @@
+{
+  "name": "dsh-image-style-advisor",
+  "version": "1.0.0",
+  "description": "DSH 形象分析工作台：图片分析、百分制形象评分与发型穿搭妆容计划",
+  "keywords": [
+    "deepseek-harness",
+    "dsh-plugin",
+    "image-analysis",
+    "style",
+    "vision",
+    "portrait",
+    "llm"
+  ],
+  "author": "T-Mbuilder <205648469+T-Mbuilder@users.noreply.github.com>",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/T-Mbuilder/dsh-image-style-advisor.git"
+  },
+  "homepage": "https://github.com/T-Mbuilder/dsh-image-style-advisor#readme",
+  "bugs": {
+    "url": "https://github.com/T-Mbuilder/dsh-image-style-advisor/issues"
+  },
+  "type": "module",
+  "license": "MIT",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib/index.js",
+    "lib/client.js",
+    "src",
+    "scripts",
+    "test",
+    "cordis.patch.yml",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=22",
+    "dsh": ">=0.2.2-rc.3 <0.3.0"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "inject": ["@deepseek-ai/dsh-client-ui-layout", "@deepseek-ai/dsh-client-ui-sidebar"],
+      "platform": "web"
+    }
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --experimental-strip-types test/run.mjs",
+    "check": "npm run build && npm test"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "*",
+    "@deepseek-ai/dsh-attachment": "*",
+    "@deepseek-ai/dsh-llm": "*",
+    "@deepseek-ai/dsh-host-webserver": "*",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12",
+    "react": "18.3.1"
+  }
+}
